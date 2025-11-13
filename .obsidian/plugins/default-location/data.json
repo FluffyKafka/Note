@@ -1,0 +1,14 @@
+{
+  "type": "folder",
+  "folder": "${current}/notes",
+  "rules": [
+    {
+      "path": "/a",
+      "target": "${current}/notes"
+    },
+    {
+      "path": "/",
+      "target": "/"
+    }
+  ]
+}

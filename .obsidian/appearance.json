@@ -1,0 +1,11 @@
+{
+  "accentColor": "#5cc7f5",
+  "cssTheme": "Blue Topaz",
+  "monospaceFontFamily": "Cascadia Code",
+  "interfaceFontFamily": "Cascadia Mono",
+  "theme": "obsidian",
+  "textFontFamily": "Cascadia Code",
+  "baseFontSizeAction": true,
+  "translucency": false,
+  "baseFontSize": 21
+}
