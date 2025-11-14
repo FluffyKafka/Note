@@ -63,6 +63,24 @@
 	- 跟踪分支：一组在本地上的普通分支，但其被关联到某个远程分支，此链接关系使其不需要在pull和push指定远程仓库上的分支
 		- 直接pull和push到链接的远程仓库上的分支
 		- 同时可以检查跟踪分支和其跟踪的远程分支的版本差异
+# 大文件处理
+- git难以处理大文件
+	- 如文件存储模型所述，git对于某个文件的每个版本都会有一个对应的blob对象用于存储
+	- 对大文件而言，若存储其每个版本，将导致仓库的体积极速变大。同时，拉取时也会导致需要把其所有版本下载到每个本地仓库。
+- git-lfs模型：![[Pasted image 20251114164450.png|500]]
+	- 如图，git-lfs模型使得大文件在仓库中被表示为一根大文件指针，指向大文件存储器内实际的不同版本的大文件
+	- 当用户add时，lfs不再对整个大文件生成blob，而是向仓库中置入大文件指针，在push时将大文件传输到lfs服务器
+	- 其实现基于Git的.gitattributes特性实现
+		- 技术细节见[Git LFS 操作指南 - Gitee.com](https://gitee.com/help/articles/4235)
+	- 需要注意到的是，其依然对文件大小有限制，具体限制看各个平台
+- 使用流程（具体指令见[[Git与GitHub#指令#LFS]]）
+	- 安装git-lfs
+	- 初始化git-lfs
+		- git lfs install：这个命令会自动改变Git配置文件 `.gitconfig`，而且是全局性质的，会设置git-lfs相关的配置
+	- 选择追踪的文件
+		- git lfs track：此时实际上的行为时修改了.gitattributes文件，因此下一步需要提交此文件
+	- 保存并提交配置
+		- git add .gitattributes：当然直接 git add . 也行
 # 指令
 ## 暂存区
 - git add . => 添加所有
@@ -137,3 +155,16 @@
 	- git将自动生成一个新的commit，这个commit的修改内容正好与revert掉的commit的修改内容相反，从而抵消掉其影响
 	- 一次可以抵消多个
 - git checkout (文件名) => 将该工作区文件回滚到上次提交（已被add的文件回滚到上次add）
+## LFS
+- git lfs install => 初始化git-lfs的配置信息
+- git lfs track (文件名) => 追踪某个文件
+- git lfs ls-files => 查看正在被追踪的文件
+- git lfs untrack (文件名) => 取消对某个文件的追踪
+- git lfs uninstall => 取消LFS的全局配置
+- git push --no-verify => 推送时跳过LFS追踪的大文件
+	- 实际上是跳过 `pre-push` 钩子，细节见[Git LFS 操作指南 - Gitee.com](https://gitee.com/help/articles/4235#article-header0)
+- git lfs migrate import --include-ref=(分支名) --include=(文件名)
+	- 用于导入已经存在于git仓库中的大文件
+	- --include-ref 选项指定导入的分支，如果向应用到所有分支，则使用--everything选项
+	- 上述操作会改写提交历史，如果不想改写历史，则使用 `--no-rewrite`选项，并提供新的commit信息，如：git lfs migrate import --no-rewrite -m "lfs import"
+		- 如果重改了历史，再次推送代码时，需要使用`--force`强制推送，如：git push origin master --force
