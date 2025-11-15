@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Git与GitHub.md",
+                "file": "Unity和C-sharp.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Git与GitHub"
+              "title": "Unity和C-sharp"
             }
           },
           {
@@ -258,13 +258,13 @@
   },
   "active": "6f7df1a467124083",
   "lastOpenFiles": [
+    "Git与GitHub.md",
+    "Unity和C-sharp.md",
     "attachments/Pasted image 20251114164450.png",
     "attachments/Pasted image 20251113155627.png",
     "attachments/Pasted image 20251113111329.png",
     "attachments/Pasted image 20251113111317.png",
     "RPG装备系统.md",
-    "Git与GitHub.md",
-    "Unity和C-sharp.md",
     "图形学渲染管线.md",
     "UE/notes/4、AI.md",
     "UE/UE.md",
@@ -294,7 +294,6 @@
     "attachments/Pasted image 20251020170556.png",
     "attachments/Pasted image 20251020094322.png",
     "未命名.canvas",
-    "attachments/Pasted image 20251019112922.png",
     "attachments",
     "未命名",
     "UE/notes/attachments",
